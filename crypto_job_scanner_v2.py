@@ -155,6 +155,11 @@ class LegitimacyAndFitScorer:
     def evaluate(cls, job: JobPosting) -> JobPosting:
         text_blob = f"{job.title}\n{job.company}\n{job.description}\n{job.url}".lower()
         title_lower = job.title.lower()
+        _tc = (job.title + " " + job.company).lower()
+        if any(w in _tc for w in ("senior", "sr.", "staff", "principal", "lead", "architect", "manager", "director", "vp ", "vice president", "head of", "sales", "account executive", "business development", "bdr", "sdr", "recruiter", "marketing", "customer success", "rfp", "physician", "medical", "content producer", "coach", "teacher", "emea", "canada", "brazil", "ukraine", "uk only", "united kingdom", "europe only", "eu only", "apac", "latam", "india", "philippines")):
+            job.fit_score = 0
+            job.risk_flags.append("HARD BLOCK: excluded title/region")
+            return job
 
         for pattern in cls.HARD_SCAM_PATTERNS:
             if re.search(pattern, text_blob):

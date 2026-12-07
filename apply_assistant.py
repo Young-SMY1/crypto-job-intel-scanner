@@ -22,6 +22,8 @@ def init_tracker(con):
     con.commit()
 
 def build_intro_note(title, company, fit_reasons):
+    if ": " in str(title) and str(company).strip().lower() in ("cryptocurrencyjobs", "hashtagweb3", "weworkremotely"):
+        company, title = [x.strip() for x in str(title).split(": ", 1)]
     if ": " in str(company) and str(title).strip().lower() in ("cryptocurrencyjobs", "hashtagweb3", "weworkremotely"):
         company, title = [x.strip() for x in str(company).split(": ", 1)]
     reasons = (fit_reasons or "").lower()
