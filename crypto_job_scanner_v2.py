@@ -156,6 +156,14 @@ class LegitimacyAndFitScorer:
         text_blob = f"{job.title}\n{job.company}\n{job.description}\n{job.url}".lower()
         title_lower = job.title.lower()
         _tc = (job.title + " " + job.company).lower()
+        if any(w in _tc for w in ("senior", "sr.", "staff", "principal", "lead", "architect", "manager", "director", "vp ", "vice president", "head of", "sales", "account executive", "business development", "bdr", "sdr", "recruiter", "marketing", "customer success", "rfp", "physician", "medical", "content producer", "coach", "teacher", "offensive security")) or any(g in text_blob for g in ("canada only", "located in canada", "based in canada", "must reside in canada", "emea", "brazil", "ukraine", "uk only", "united kingdom only", "europe only", "eu only", "apac", "latam", "india", "philippines")):
+            job.fit_score = 0
+            job.risk_flags.append("HARD BLOCK: excluded title/region")
+            return job
+        if any(k in title_lower for k in ("noc", "linux support", "junior", "jr.", "jr ", "entry level", "associate", "technical operations", "tech ops", "platform support", "systems administrator", "sysadmin", "cloud ops", "operations analyst", "incident")):
+            job.fit_score = min(100, job.fit_score + 25)
+            job.fit_reasons.append("Accessible Ops / Junior / NOC target")
+        _tc = (job.title + " " + job.company).lower()
         if any(w in _tc for w in ("senior", "sr.", "staff", "principal", "lead", "architect", "manager", "director", "vp ", "vice president", "head of", "sales", "account executive", "business development", "bdr", "sdr", "recruiter", "marketing", "customer success", "rfp", "physician", "medical", "content producer", "coach", "teacher", "emea", "canada", "brazil", "ukraine", "uk only", "united kingdom", "europe only", "eu only", "apac", "latam", "india", "philippines")):
             job.fit_score = 0
             job.risk_flags.append("HARD BLOCK: excluded title/region")
