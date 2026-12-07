@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 venv/
 .venv/application_queue.md
+application_queue.md
