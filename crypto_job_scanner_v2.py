@@ -481,13 +481,13 @@ def main():
         if any(k in title_l for k in ('senior ', 'sr.', 'sr ', 'lead ', 'staff ', 'principal ', 'architect', 'manager', 'director', 'vp ', 'vice president', 'head of')):
          scored_job.fit_score = max(0, scored_job.fit_score - 60)
          scored_job.risk_flags.append("Senior / leadership title")
-        if any(k in loc_l for k in ('canada', 'uk only', 'united kingdom', 'europe only', 'eu only', 'emea', 'apac', 'latam', 'australia only', 'germany', 'india')) or any(k in title_l for k in ('canada', 'uk only', 'united kingdom', 'europe only', 'eu only', 'emea', 'apac', 'latam', 'australia only', 'germany', 'india')):
+        if any(k in loc_l for k in ('canada', 'brazil', 'mexico', 'colombia', 'argentina', 'uk only', 'united kingdom', 'europe only', 'eu only', 'emea', 'apac', 'latam', 'australia only', 'germany', 'poland', 'romania', 'spain', 'portugal', 'india', 'philippines', 'pakistan', 'vietnam', 'nigeria', 'kenya', 'south africa')) or any(k in title_l for k in ('canada', 'brazil', 'mexico', 'colombia', 'argentina', 'uk only', 'united kingdom', 'europe only', 'eu only', 'emea', 'apac', 'latam', 'australia only', 'germany', 'poland', 'romania', 'spain', 'portugal', 'india', 'philippines', 'pakistan', 'vietnam', 'nigeria', 'kenya', 'south africa')):
          scored_job.fit_score = max(0, scored_job.fit_score - 60)
          scored_job.risk_flags.append("Non-US location restriction")
         if any(y in blob for y in ('5+ years', '6+ years', '7+ years', '8+ years', '9+ years', '10+ years', '5 years of', '7 years of', '8 years of', '10 years of')):
          scored_job.fit_score = max(0, scored_job.fit_score - 40)
          scored_job.risk_flags.append("5+ years experience required")
-        if any(k in comp_l for k in ('coinbase', 'kraken', 'gemini', 'binance', 'circle', 'ripple', 'robinhood', 'fidelity', 'paypal', 'stripe', 'block', 'square', 'paxos', 'anchorage')):
+        if any(k in comp_l for k in ('coinbase', 'kraken', 'gemini', 'binance', 'circle', 'ripple', 'robinhood', 'fidelity', 'paypal', 'stripe', 'block', 'square', 'paxos', 'anchorage', 'sezzle')):
          scored_job.fit_score = max(0, scored_job.fit_score - 45)
          scored_job.risk_flags.append("Regulated custodial / enterprise fintech")
         if any(t in blob for t in ("seed", "series a", "founding", "early stage", "early-stage", "small team", "protocol", "web3", "defi", "remote-first", "async", "open source", "open-source", "startup")):
