@@ -471,19 +471,24 @@ def main():
         db.mark_seen(scored_job)
 
         blob = str(job).lower()
+        scored_job.fit_score = min(100, scored_job.fit_score)
         title_l = scored_job.title.lower()
         comp_l = scored_job.company.lower()
+        loc_l = str(getattr(scored_job, "location", "")).lower()
         if any(k in title_l for k in ('account executive', 'sales', 'business development', 'bdr', 'sdr', 'recruiter', 'talent acquisition', 'marketing', 'counsel', 'account manager', 'customer success')):
-         scored_job.fit_score = max(0, scored_job.fit_score - 50)
+         scored_job.fit_score = max(0, scored_job.fit_score - 60)
          scored_job.risk_flags.append("Non-technical / sales title")
         if any(k in title_l for k in ('senior ', 'sr.', 'sr ', 'lead ', 'staff ', 'principal ', 'architect', 'manager', 'director', 'vp ', 'vice president', 'head of')):
-         scored_job.fit_score = max(0, scored_job.fit_score - 45)
+         scored_job.fit_score = max(0, scored_job.fit_score - 60)
          scored_job.risk_flags.append("Senior / leadership title")
-        if any(y in blob for y in ("5+ years", "6+ years", "7+ years", "8+ years", "9+ years", "10+ years", "5 years of", "7 years of", "8 years of", "10 years of")):
-         scored_job.fit_score = max(0, scored_job.fit_score - 35)
+        if any(k in loc_l for k in ('canada', 'uk only', 'united kingdom', 'europe only', 'eu only', 'emea', 'apac', 'latam', 'australia only', 'germany', 'india')) or any(k in title_l for k in ('canada', 'uk only', 'united kingdom', 'europe only', 'eu only', 'emea', 'apac', 'latam', 'australia only', 'germany', 'india')):
+         scored_job.fit_score = max(0, scored_job.fit_score - 60)
+         scored_job.risk_flags.append("Non-US location restriction")
+        if any(y in blob for y in ('5+ years', '6+ years', '7+ years', '8+ years', '9+ years', '10+ years', '5 years of', '7 years of', '8 years of', '10 years of')):
+         scored_job.fit_score = max(0, scored_job.fit_score - 40)
          scored_job.risk_flags.append("5+ years experience required")
         if any(k in comp_l for k in ('coinbase', 'kraken', 'gemini', 'binance', 'circle', 'ripple', 'robinhood', 'fidelity', 'paypal', 'stripe', 'block', 'square', 'paxos', 'anchorage')):
-         scored_job.fit_score = max(0, scored_job.fit_score - 40)
+         scored_job.fit_score = max(0, scored_job.fit_score - 45)
          scored_job.risk_flags.append("Regulated custodial / enterprise fintech")
         if any(t in blob for t in ("seed", "series a", "founding", "early stage", "early-stage", "small team", "protocol", "web3", "defi", "remote-first", "async", "open source", "open-source", "startup")):
          scored_job.fit_score = min(100, scored_job.fit_score + 15)
