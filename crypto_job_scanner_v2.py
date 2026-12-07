@@ -497,6 +497,9 @@ def main():
          scored_job.fit_score = max(0, scored_job.fit_score - 25)
          scored_job.risk_flags.append("Compliance / clearance check likely")
 
+        _tc = (scored_job.title + " " + scored_job.company + " " + str(getattr(scored_job, "location", ""))).lower()
+        if any(w in _tc for w in ("senior", "sr.", "staff", "principal", "lead", "architect", "manager", "director", "vp ", "vice president", "head of", "sales", "account executive", "business development", "bdr", "sdr", "recruiter", "marketing", "customer success", "rfp", "physician", "medical", "content producer", "coach", "teacher", "emea", "canada", "brazil", "ukraine", "uk only", "united kingdom", "europe only", "eu only", "apac", "latam", "india", "philippines")):
+            scored_job.fit_score = 0
         if scored_job.legitimacy_score >= min_legit and scored_job.fit_score >= min_fit:
             matched_jobs.append(scored_job)
             send_discord_alert(scored_job)

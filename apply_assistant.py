@@ -22,6 +22,8 @@ def init_tracker(con):
     con.commit()
 
 def build_intro_note(title, company, fit_reasons):
+    if ": " in str(company) and str(title).strip().lower() in ("cryptocurrencyjobs", "hashtagweb3", "weworkremotely"):
+        company, title = [x.strip() for x in str(company).split(": ", 1)]
     reasons = (fit_reasons or "").lower()
     if any(k in reasons for k in ("support", "escalation", "ops", "incident")):
         angle = "high-pressure incident triage and technical escalation workflows from my Emergency Roadside Assistance dispatch role at GEICO (since Jan 2026)"
