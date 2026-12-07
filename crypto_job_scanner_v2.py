@@ -471,6 +471,10 @@ def main():
         db.mark_seen(scored_job)
 
         blob = str(job).lower()
+        title_l = scored_job.title.lower()
+        if any(k in title_l for k in ('account executive', 'sales', 'business development', 'bdr', 'sdr', 'recruiter', 'talent acquisition', 'marketing', 'counsel', 'account manager', 'customer success')):
+         scored_job.fit_score = max(0, scored_job.fit_score - 50)
+         scored_job.risk_flags.append("Non-technical / sales title")
         if any(t in blob for t in ("seed", "series a", "founding", "early stage", "early-stage", "small team", "protocol", "web3", "defi", "remote-first", "async", "open source", "open-source", "startup")):
          scored_job.fit_score = min(100, scored_job.fit_score + 15)
          scored_job.trust_signals.append("Startup / early-stage signal")
